@@ -1,0 +1,64 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+.flattened-pom.xml
+
+# Eclipse
+.project
+.classpath
+.settings/
+bin/
+
+# IntelliJ
+.idea
+*.ipr
+*.iml
+*.iws
+
+# NetBeans
+nb-configuration.xml
+
+# Visual Studio Code
+.vscode
+.factorypath
+
+# OS / File System
+.DS_Store
+Thumbs.db
+*.bak
+*~
+
+# Vim
+*.swp
+*.swo
+
+# Patch / Merge
+*.orig
+*.rej
+
+# Local Environment & Secrets
+.env
+.env.*
+*.env
+
+# Quarkus / Plugins
+/.quarkus/cli/plugins/
+.quarkus/
+
+# Logs
+*.log
+logs/
+
+# TLS Certificates & Security Keys
+.certs/
+*.p12
+*.pfx
+*.jks
+*.pem
+*.crt
+*.key
+cert-base64.txt
+base64.txt

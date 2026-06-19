@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # Banco de Dados PostgreSQL
+  postgres:
+    image: postgres:15
+    container_name: rtg_weighing_db
+    environment:
+      POSTGRES_DB: rtg_middleware_pesagem
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # Aplicação Quarkus (Middleware)
+  rtg-middleware-weighing:
+    build:
+      context: .
+      dockerfile: src/main/docker/Dockerfile.jvm
+    container_name: rtg_middleware_weighing_app
+    environment:
+      # Conexão com o banco (Alinhado com o POSTGRES_DB acima)
+      - QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://YOUR_DB_HOST/YOUR_DB_NAME
+      - QUARKUS_DATASOURCE_USERNAME=${DB_USERNAME}
+      - QUARKUS_DATASOURCE_PASSWORD=${DB_PASSWORD}
+
+      # Segurança e Integração (Puxando do .env)
+      - APP_SECURITY_MASTER_KEY=${MASTER_KEY}
+      - N4_API_URL=${N4_API_URL}
+
+      # Força o fuso horário correto para os logs e conexão OPC-UA
+      - TZ=America/Sao_Paulo
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+volumes:
+  pgdata:
